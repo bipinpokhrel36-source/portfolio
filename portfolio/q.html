@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Bipin -- Portfolio</title>
+  <link rel="shortcut icon" href="bip.png" type="image/x-icon">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: #ffffff;
+      color: #000;
+      padding-top: 60px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.closed {
+      transform: translateX(-100%);
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    
+
+    .icon {
+      margin-right: 10px;
+    }
+
+    /* Toggle Button */
+    .toggle-btn {
+      position: fixed;
+      
+      top: 15px;
+      left: 15px;
+      font-size: 22px;
+      background: #f5e6cc6e;
+      color: #000000;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    /* Content */
+    .content1 {
+  position: fixed;        /* fixed on screen */
+  top: 50%;               /* move to vertical center */
+  left: 50%;              /* move to horizontal center */
+  transform: translate(-50%, -50%); /* perfect centering */
+  width: 90%;
+  max-width: 1000px;
+  padding: 20px;
+  z-index: 1;             /* below toggle & sidebar */
+  text-align: center;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 30px;
+}
+
+    /* Table Styling */
+/* Wrapper for responsive tables */
+.table-container {
+  width: 100%;
+  overflow-x: auto;   /* Enables scroll on small screens */
+  -webkit-overflow-scrolling: touch;
+  margin: 0 auto 30px;
+}
+
+.qualifications {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.qualifications th,
+.qualifications td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+.qualifications th {
+  font-size: 16px;
+}
+
+.qualifications tr:hover {
+  background: #fdf7f0;
+  transition: 0.3s;
+}
+
+.table-title {
+  text-align: center;
+  margin: 20px 0 10px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* =======================
+   Responsive Tables
+======================= */
+
+/* Medium screens (tablets) */
+@media (max-width: 768px) {
+  .qualifications th,
+  .qualifications td {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .table-title {
+    font-size: 20px;
+  }
+}
+
+/* Small screens (phones) */
+@media (max-width: 480px) {
+  .qualifications {
+    display: block;
+    overflow-x: auto; /* scrollable */
+    white-space: nowrap;
+  }
+  .table-title {
+    font-size: 18px;
+  }
+}
+th{
+  background: #ffd6a79e;
+}
+  </style>
+</head>
+<body>
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+  <div class="sidebar" id="sidebar">
+      <div class="profile-nav">
+    <img src="ri.jpeg" alt="Profile" class="nav-pic">
+  </div>
+    <a href="index.html"><span class="icon">🏠</span><span class="text">Home</span></a>
+    <a href="q.html"><span class="icon">⚙️</span><span class="text">Qualifications</span></a>
+    <a href="p.html"><span class="icon">ℹ️</span><span class="text">Projects</span></a>
+    <a href="mailto:bipinpokhrel36@gmail.com"><span class="icon">📞</span><span class="text">Hire</span></a>
+  </div>
+
+<div class="content1">
+  <h2 class="table-title">My Qualifications</h2>
+  <div class="table-container">
+    <table class="qualifications">
+      <tr>
+        <th>Degree / Course</th>
+        <th>Institution</th>
+        <th>Year</th>
+        <th>GPA</th>
+        <th>Grade</th>
+      </tr>
+      <tr>
+        <td>Bachelor in Computer Science</td>
+        <td>Poolchowk University</td>
+        <td>2027 - 2031</td>
+        <td>3.75</td>
+        <td>A</td>
+      </tr>
+      <tr>
+        <td>High School (+2 Science)</td>
+        <td>Times International College</td>
+        <td>2025 - 2027</td>
+        <td>3.82</td>
+        <td>A+</td>
+      </tr>
+      <tr>
+        <td>School (SEE)</td>
+        <td>National Model Science School</td>
+        <td>2025</td>
+        <td>3.69</td>
+        <td>A+</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 class="table-title">Work Experience</h2>
+  <div class="table-container">
+    <table class="qualifications">
+      <tr>
+        <th>Company</th>
+        <th>Post</th>
+        <th>Work Due</th>
+      </tr>
+      <tr>
+        <td>Kosis LTD PVT</td>
+        <td>Manager</td>
+        <td>2029 - 2033</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+  <script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.querySelector(".toggle-btn");
+
+  // start closed only for small screens
+  if (window.innerWidth < 1024) {
+    sidebar.classList.add("closed");
+  }
+
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (window.innerWidth < 1024) { // only toggle on small screens
+      sidebar.classList.toggle("closed");
+      sidebar.classList.toggle("open");
+    }
+  });
+
+  // Close when clicking outside (only for small screens)
+  document.body.addEventListener("click", (e) => {
+    if (window.innerWidth < 1024 &&
+        !sidebar.contains(e.target) &&
+        !toggleBtn.contains(e.target)) {
+      sidebar.classList.add("closed");
+      sidebar.classList.remove("open");
+    }
+  });
+
+  // Ensure sidebar reopens automatically if resizing to desktop
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) {
+      sidebar.classList.remove("closed");
+      sidebar.classList.add("open");
+    }
+  });
+</script>
+<script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // fade out in 0.5s
+  });
+</script>
+
+
+
+</body>
+</html>

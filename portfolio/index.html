@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Bipin -- portfolio</title>
+  <link rel="shortcut icon" href="bip.png" type="image/x-icon">
+
+</head>
+<body>
+  <!-- Preloader -->
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+
+<h1 class="logo">BIPIN <color>CODEZ</color></h1>
+  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+  <div class="sidebar" id="sidebar">
+    <div class="profile-nav">
+    <img src="ri.jpeg" alt="Profile" class="nav-pic">
+  </div>
+    <a href="index.html"><span class="icon">🏠</span><span class="text">Home </span></a>
+    <a href="q.html"><span class="icon">⚙️</span><span class="text">Qualifications</span></a>
+    <a href="p.html"><span class="icon">ℹ️</span><span class="text">Projects</span></a>
+    <a href="mailto:bipinpokhrel36@gmail.com"><span class="icon">📞</span><span class="text">Hire</span></a>
+  </div>
+
+
+
+   
+  <div class="content">
+    
+    <div class="center-box">
+      <h1>Hello, My Name is 
+        <br>
+        <br>
+        <div class="k">Bipin pokhrel</div>
+        <br>
+        And I am , 
+        <br>
+         <span class="typing" id="typing"></span></h1>
+         <br>
+         <br>
+         <div class="btn-container">
+        
+        <a href="cv.pdf" class="btn btn-cv" download> Download CV</a>
+        <a href="mailto:bipinpokhrel36@gmail.com" class="btn btn-hire"> Hire Me</a>
+      </div>
+    </div>
+    
+    <img src="bip.png" alt="Profile" class="profile-pic">
+  </div>
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.querySelector(".toggle-btn");
+
+  // start closed only for small screens
+  if (window.innerWidth < 1024) {
+    sidebar.classList.add("closed");
+  }
+
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (window.innerWidth < 1024) { // only toggle on small screens
+      sidebar.classList.toggle("closed");
+      sidebar.classList.toggle("open");
+    }
+  });
+
+  // Close when clicking outside (only for small screens)
+  document.body.addEventListener("click", (e) => {
+    if (window.innerWidth < 1024 &&
+        !sidebar.contains(e.target) &&
+        !toggleBtn.contains(e.target)) {
+      sidebar.classList.add("closed");
+      sidebar.classList.remove("open");
+    }
+  });
+
+  // Ensure sidebar reopens automatically if resizing to desktop
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) {
+      sidebar.classList.remove("closed");
+      sidebar.classList.add("open");
+    }
+  });
+</script>
+
+
+  <script>
+   
+    const roles = ["Python Developer", "Web Developer", "Neural Network Scientist"];
+    let index = 0;
+    let charIndex = 0;
+    let currentRole = "";
+    let isDeleting = false;
+    const typingElement = document.getElementById("typing");
+
+    function type() {
+      currentRole = roles[index];
+
+      if (!isDeleting) {
+        typingElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentRole.length) {
+          isDeleting = true;
+          setTimeout(type, 1200); 
+          return;
+        }
+      } else {
+        typingElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          index = (index + 1) % roles.length; 
+        }
+      }
+
+      const speed = isDeleting ? 80 : 120;
+      setTimeout(type, speed);
+    }
+
+    type(); 
+  </script>
+<script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // fade out in 0.5s
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="bip.png" type="image/x-icon">
+  <title>Bipin -- Portfolio</title>
+  <style>
+    /* Project Section */
+    .projects {
+      margin: 60px auto;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .project-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .btn-download {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #f5e6cc;
+      color: #333;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-download:hover {
+      background: #e2d2aa;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+       font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  color: #000000;
+  text-shadow: 0 3px 10px #1919188c;
+    }
+  </style>
+</head>
+<body>
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+  <div class="sidebar" id="sidebar">
+      <div class="profile-nav">
+    <img src="ri.jpeg" alt="Profile" class="nav-pic">
+  </div>
+    <a href="index.html"><span class="icon">🏠</span><span class="text">Home </span></a>
+    <a href="q.html"><span class="icon">⚙️</span><span class="text">Qualifications</span></a>
+    <a href="p.html"><span class="icon">ℹ️</span><span class="text">Projects</span></a>
+    <a href="mailto:bipinpokhrel36@gmail.com"><span class="icon">📞</span><span class="text">Hire</span></a>
+  </div>
+
+  <div class="content1">
+    <h1 class="section-title">My Projects</h1>
+
+    <div class="projects">
+      <div class="project-card">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-desc">
+          A responsive portfolio website built with HTML, CSS, and JavaScript showcasing my skills, qualifications, and projects.
+        </div>
+        <a href="projects/portfolio.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Python Chatbot</div>
+        <div class="project-desc">
+          A simple AI-powered chatbot created with Python that can answer questions and perform basic tasks.
+        </div>
+        <a href="projects/chatbot.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+    
+    </div>
+    <div class="projects">
+      <div class="project-card">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-desc">
+          A responsive portfolio website built with HTML, CSS, and JavaScript showcasing my skills, qualifications, and projects.
+        </div>
+        <a href="projects/portfolio.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Python Chatbot</div>
+        <div class="project-desc">
+          A simple AI-powered chatbot created with Python that can answer questions and perform basic tasks.
+        </div>
+        <a href="projects/chatbot.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+     
+    </div>
+     <div class="projects">
+      <div class="project-card">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-desc">
+          A responsive portfolio website built with HTML, CSS, and JavaScript showcasing my skills, qualifications, and projects.
+        </div>
+        <a href="projects/portfolio.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Python Chatbot</div>
+        <div class="project-desc">
+          A simple AI-powered chatbot created with Python that can answer questions and perform basic tasks.
+        </div>
+        <a href="projects/chatbot.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+      
+    </div>
+    <div class="projects">
+      <div class="project-card">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-desc">
+          A responsive portfolio website built with HTML, CSS, and JavaScript showcasing my skills, qualifications, and projects.
+        </div>
+        <a href="projects/portfolio.zip" download class="btn-download">⬇ Download</a>
+      </div>
+
+      
+    
+  </div>
+
+  
+  <script>
+  const sidebar = document.getElementById("sidebar");
+  const toggleBtn = document.querySelector(".toggle-btn");
+
+  // start closed only for small screens
+  if (window.innerWidth < 1024) {
+    sidebar.classList.add("closed");
+  }
+
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (window.innerWidth < 1024) { // only toggle on small screens
+      sidebar.classList.toggle("closed");
+      sidebar.classList.toggle("open");
+    }
+  });
+
+  // Close when clicking outside (only for small screens)
+  document.body.addEventListener("click", (e) => {
+    if (window.innerWidth < 1024 &&
+        !sidebar.contains(e.target) &&
+        !toggleBtn.contains(e.target)) {
+      sidebar.classList.add("closed");
+      sidebar.classList.remove("open");
+    }
+  });
+
+  // Ensure sidebar reopens automatically if resizing to desktop
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024) {
+      sidebar.classList.remove("closed");
+      sidebar.classList.add("open");
+    }
+  });
+</script>
+<script>
+  window.addEventListener("load", function () {
+    const preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 500); // fade out in 0.5s
+  });
+</script>
+
+</body>
+</html>
